@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Recap – Transactional Texts • Whiteboard</title>
+  <style>
+    body { background: #dcdcdc; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; padding: 50px; }
+    .whiteboard { width: 960px; background: #ffffff; border: 30px solid #c0c0c0; border-radius: 12px; box-shadow: 20px 20px 40px rgba(0,0,0,0.6); padding: 40px; transform: perspective(1000px) rotateX(1deg); position: relative; }
+    .section { margin-bottom: 40px; border-bottom: 6px solid black; padding-bottom: 15px; }
+    h2 { color: #0074a8; display: flex; align-items: center; gap: 10px; }
+    .icon { width: 28px; height: 28px; }
+    p, li { font-size: 16px; line-height: 1.6; color: #333; }
+    ul { padding-left: 20px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+    th, td { border: 2px solid #0074a8; padding: 10px; text-align: left; }
+    th { background-color: #a7e0ff; }
+    .hint { font-size: 13px; color: #555; margin-top: 8px; font-style: italic; }
+    .highlight-yellow { background-color: #fff89a; }
+    .highlight-blue { background-color: #a7e0ff; }
+    .highlight-green { background-color: #b4f8c8; }
+    .highlight-pink { background-color: #ffc6ff; }
+    .highlight-orange { background-color: #ffd6a5; }
+    .highlight-yellow, .highlight-blue, .highlight-green, .highlight-pink, .highlight-orange { cursor: pointer; border-radius: 4px; padding: 2px 4px; }
+    .button { display: inline-block; padding: 10px 20px; background-color: #005b96; color: #fff; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 15px; transition: transform 0.2s ease, background-color 0.2s ease; }
+    .button:hover { transform: scale(1.05); background-color: #0090d1; }
+    .dialogue-box { position: fixed; top: 50px; left: 50%; transform: translateX(-50%); background: rgba(255,255,255,0.95); backdrop-filter: blur(5px); padding: 30px; border: 2px solid #0074a8; border-radius: 12px; max-width: 900px; z-index: 1000; opacity: 0; transition: opacity 0.5s ease-in-out; display: none; overflow: auto; max-height: 80vh; }
+    .dialogue-box.show { display: block; opacity: 1; }
+    .close-btn { float: right; cursor: pointer; font-size: 18px; color: #444; background: #eee; padding: 4px 10px; border-radius: 6px; margin-top: -10px; }
+    @media (max-width: 768px) { .whiteboard { width: 90%; padding: 20px; border-width: 15px; } p, li { font-size: 14px; } }
+  </style>
+  <script>
+    const chalkSound = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_6d6318b1b1.mp3?filename=chalk-on-blackboard-6873.mp3");
+    function toggleBox(id) {
+      const box = document.getElementById(id);
+      if (box.classList.contains('show')) {
+        box.classList.remove('show');
+        setTimeout(() => (box.style.display = 'none'), 500);
+      } else {
+        box.style.display = 'block';
+        setTimeout(() => box.classList.add('show'), 10);
+        try { chalkSound.currentTime = 0; chalkSound.play(); } catch (e) {}
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="whiteboard">
+
+    <!-- Date -->
+    <div class="section">
+      <h2><img class="icon" src="https://img.icons8.com/emoji/48/calendar-emoji.png"/> Date</h2>
+      <p>20 October 2025</p>
+    </div>
+
+    <!-- Topic -->
+    <div class="section">
+      <h2><img class="icon" src="https://img.icons8.com/emoji/48/open-book-emoji.png"/> Topic</h2>
+      <p>Recap – Transactional Texts</p>
+    </div>
+
+    <!-- Objectives -->
+    <div class="section">
+      <h2><img class="icon" src="https://img.icons8.com/color/48/goals--v1.png"/> Lesson Objectives (SWBAT)</h2>
+      <ul>
+        <li>Identify and distinguish between different <span class="highlight-blue" onclick="toggleBox('notePurpose')">transactional texts</span>.</li>
+        <li>Understand the <span class="highlight-green" onclick="toggleBox('noteStructure')">structure</span>, <span class="highlight-pink" onclick="toggleBox('noteTone')">tone</span>, and <span class="highlight-orange" onclick="toggleBox('notePurpose2')">purpose</span> of each.</li>
+      </ul>
+      <p class="hint">💡 Tap the coloured words to see quick definitions and examples.</p>
+    </div>
+
+    <!-- PDN -->
+    <div class="section">
+      <h2>⏱️ PDN (Please Do Now)</h2>
+      <p>List any <strong>3 real-life writing tasks</strong> you’ve seen or used outside of school (e.g., WhatsApp message, invitation, job application, email, poster).</p>
+      <p><em>Which one is <span class="highlight-yellow" onclick="toggleBox('noteFormal')">formal writing</span>?</em></p>
+      <p class="hint">💡 Tap the highlighted words to learn what <strong>Formal Writing</strong> means.</p>
+      <a class="button" href="javascript:void(0);" onclick="toggleBox('pdnExamples')">📘 View Sample Answers</a>
+    </div>
+
+    <div id="pdnExamples" class="dialogue-box">
+      <span class="close-btn" onclick="toggleBox('pdnExamples')">✖</span>
+      <p><strong>Examples you might list:</strong> appointment reminder text, email to a teacher, birthday invitation, application form, complaint letter, social-media post.</p>
+      <ul>
+        <li><span class="highlight-yellow" onclick="toggleBox('noteFormal')">Formal</span>: email to a teacher, complaint letter, application form.</li>
+        <li><span class="highlight-blue">Informal</span>: birthday invitation to a friend, WhatsApp chat, social-media post.</li>
+      </ul>
+    </div>
+
+    <div id="noteFormal" class="dialogue-box">
+      <span class="close-btn" onclick="toggleBox('noteFormal')">✖</span>
+      <p><strong>Formal Writing</strong> means using clear, correct, and respectful language. It avoids slang or emojis and follows standard grammar. Example:</p>
+      <ul>
+        <li><em>Formal:</em> Dear Mr. Dlamini, I would like to request permission to attend the workshop.</li>
+        <li><em>Informal:</em> Hey, can I go to that thing on Friday?</li>
+      </ul>
+      <p>💡 Use formal writing for school, work, or official letters.</p>
+    </div>
+
+    <!-- See It -->
+    <div class="section">
+      <h2>👀 See It</h2>
+      <p>Google Classroom (sample resources posted by teacher).</p>
+      <p class="hint">Tip: Look at headings, layout, openings/closings and language level.</p>
+    </div>
+
+    <!-- Name It -->
+    <div class="section">
+      <h2>🏷️ Name It</h2>
+      <p>Write down the words:</p>
+      <ul>
+        <li>Formal Letter</li>
+        <li>Friendly Letter</li>
+        <li>Dialogue</li>
+        <li>Interview</li>
+        <li>Speech (Tone)</li>
+        <li>Newspaper Article</li>
+        <li>Obituary</li>
+        <li>Invitation</li>
+      </ul>
+      <p class="hint">Tap to learn: <span class="highlight-blue" onclick="toggleBox('noteLetter')">letter</span> • <span class="highlight-green" onclick="toggleBox('noteDialogue')">dialogue</span> • <span class="highlight-pink" onclick="toggleBox('noteInterview')">interview</span> • <span class="highlight-orange" onclick="toggleBox('noteArticle')">article</span></p>
+    </div>
+
+    <!-- Do It -->
+    <div class="section">
+      <h2>❓ Do It</h2>
+      <p>Create a table matching each transactional text to:</p>
+      <ol>
+        <li>Its <span class="highlight-orange" onclick="toggleBox('notePurpose2')">purpose</span></li>
+        <li>Its <span class="highlight-green" onclick="toggleBox('noteStructure')">format features</span></li>
+        <li>Whether the <span class="highlight-pink" onclick="toggleBox('noteTone')">tone</span> is formal or informal</li>
+      </ol>
+      <a class="button" href="javascript:void(0);" onclick="toggleBox('doitHelper')">📘 Check your answers</a>
+    </div>
+
+    <!-- Do It Table -->
+    <div id="doitHelper" class="dialogue-box">
+      <span class="close-btn" onclick="toggleBox('doitHelper')">✖</span>
+      <h3>Recap: Transactional Text Types</h3>
+      <p><strong>Do It Task: Transactional Text Planning Table</strong></p>
+      <table>
+        <tr><th>Text Type</th><th>Purpose</th><th>Format Features</th><th>Register</th></tr>
+        <tr><td>Friendly Letter</td><td>To share personal news or updates</td><td>Address, date, greeting, body, friendly sign-off</td><td>Informal</td></tr>
+        <tr><td>Formal Letter</td><td>To request, complain or apply formally</td><td>Sender/receiver address, date, salutation, body, closing</td><td>Formal</td></tr>
+        <tr><td>Dialogue</td><td>To show conversation between characters</td><td>Names followed by spoken lines</td><td>Formal or Informal</td></tr>
+        <tr><td>Interview</td><td>To gather and share information</td><td>Q&A structure with speaker labels</td><td>Formal</td></tr>
+        <tr><td>Speech</td><td>To inform, persuade or entertain</td><td>Greeting, introduction, body, conclusion</td><td>Formal or Informal</td></tr>
+        <tr><td>Newspaper Article</td><td>To inform readers about current events</td><td>Headline, byline, intro, body paragraphs</td><td>Formal</td></tr>
+        <tr><td>Obituary</td><td>To honour and remember someone who died</td><td>Name, dates, biography, tribute</td><td>Formal</td></tr>
+        <tr><td>Invitation</td><td>To invite someone to an event</td><td>Event name, date, time, venue, RSVP</td><td>Formal or Informal</td></tr>
+      </table>
+    </div>
+
+    <!-- Do It Again -->
+    <div class="section">
+      <h2>🔁 Do It Again</h2>
+      <p>Choose two and write a brief plan:</p>
+      <ul>
+        <li>Letter to the principal requesting a new sports programme.</li>
+        <li>A speech encouraging recycling at school.</li>
+        <li>An interview with your LO teacher about healthy lifestyles.</li>
+        <li>A short newspaper article on a school fundraising event.</li>
+      </ul>
+      <a class="button" href="javascript:void(0);" onclick="toggleBox('planningTips')">📘 Planning Tips</a>
+    </div>
+
+    <div id="planningTips" class="dialogue-box">
+      <span class="close-btn" onclick="toggleBox('planningTips')">✖</span>
+      <p><strong>Planning checklist:</strong></p>
+      <ul>
+        <li><span class="highlight-orange">Purpose</span>: What must the text achieve?</li>
+        <li><span class="highlight-green">Structure</span>: Jot the parts in order (e.g., heading → intro → body → ending).</li>
+        <li><span class="highlight-pink">Tone</span>: Choose formal or informal; pick vocabulary to match.</li>
+        <li><span class="highlight-blue">Audience</span>: Who will read/listen? Adjust register and details.</li>
+      </ul>
+    </div>
+
+    <!-- Independent Practice -->
+    <div class="section">
+      <h2>📝 Independent Practice</h2>
+      <p>Write <strong>one full transactional text</strong> based on your chosen plan. Ensure it follows the correct format and tone.</p>
+      <a class="button" href="javascript:void(0);" onclick="toggleBox('rubric')">📘 Format & Tone Checklist</a>
+    </div>
+
+    <div id="rubric" class="dialogue-box">
+      <span class="close-btn" onclick="toggleBox('rubric')">✖</span>
+      <p><strong>Before you submit, check:</strong></p>
+      <ul>
+        <li>All <span class="highlight-green">format features</span> are present for that text type.</li>
+        <li><span class="highlight-pink">Tone</span> matches audience and purpose throughout.</li>
+        <li>Spelling, punctuation, and paragraphing are correct.</li>
+        <li>Clear opening and a purposeful ending.</li>
+      </ul>
+    </div>
+
+    <!-- Notes -->
+    <div id="notePurpose" class="dialogue-box"><span class="close-btn" onclick="toggleBox('notePurpose')">✖</span><p><strong>Transactional text:</strong> Writing that serves a real-life purpose, such as informing, requesting, or inviting.</p></div>
+    <div id="noteStructure" class="dialogue-box"><span class="close-btn" onclick="toggleBox('noteStructure')">✖</span><p><strong>Structure:</strong> The organized layout or format that helps readers understand the text easily.</p></div>
+    <div id="noteTone" class="dialogue-box"><span class="close-btn" onclick="toggleBox('noteTone')">✖</span><p><strong>Tone:</strong> The attitude or mood of the writing (formal, informal, respectful, persuasive, or objective).</p></div>
+    <div id="notePurpose2" class="dialogue-box"><span class="close-btn" onclick="toggleBox('notePurpose2')">✖</span><p><strong>Purpose:</strong> The goal of writing — to request, invite, inform, persuade, or express sympathy.</p></div>
+    <div id="noteLetter" class="dialogue-box"><span class="close-btn" onclick="toggleBox('noteLetter')">✖</span><p><strong>Letter:</strong> Used to share news or request action. Formal letters include addresses, date, greeting, subject line (optional), paragraphs, and sign-off.</p></div>
+    <div id="noteDialogue" class="dialogue-box"><span class="close-btn" onclick="toggleBox('noteDialogue')">✖</span><p><strong>Dialogue:</strong> A written conversation between two or more people. Use speaker labels and quotation marks.</p></div>
+    <div id="noteInterview" class="dialogue-box"><span class="close-btn" onclick="toggleBox('noteInterview')">✖</span><p><strong>Interview:</strong> A question-and-answer exchange to gather information. Use clear questions and short, direct answers.</p></div>
+    <div id="noteArticle" class="dialogue-box"><span class="close-btn" onclick="toggleBox('noteArticle')">✖</span><p><strong>Article:</strong> Found in newspapers or magazines. Has a headline, byline, lead paragraph (5W1H), and supporting details.</p></div>
+
+  </div>
+</body>
+</html>
